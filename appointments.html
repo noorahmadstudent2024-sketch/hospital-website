@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Book Appointment — CityMedical</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    #doctor-info{display:none}
+    #slots-wrap{display:none}
+    #summary-card{display:none}
+    #apt-success-wrap{display:none}
+    .type-btn{padding:9px 18px;border-radius:8px;border:1.5px solid var(--border);background:none;font-size:13px;font-weight:600;color:var(--muted);transition:all .2s}
+    .type-btn.active{border-color:var(--primary);background:var(--primary-l);color:var(--primary)}
+    .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .cal-nav button{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:none;font-size:18px;cursor:pointer;transition:all .2s}
+    .cal-nav button:hover{background:var(--primary-l);border-color:var(--primary);color:var(--primary)}
+    #cal-title{font-size:15px;font-weight:700}
+    .apt-confirm-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+    .apt-confirm-row:last-child{border-bottom:none}
+    .apt-confirm-row span:first-child{color:var(--muted);font-weight:500}
+    .apt-confirm-row span:last-child{font-weight:700}
+  </style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner">
+  <div class="topbar-left"><div class="topbar-item"><span>📍</span><span>123 Medical Drive, Healthcare City</span></div><div class="topbar-item"><span>🕐</span><span>OPD: Mon–Sat 8AM–8PM</span></div></div>
+  <div class="topbar-right"><div class="topbar-item"><span>📞</span><span>(800) 555-CARE</span></div></div>
+</div></div>
+
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-logo"><div class="logo-icon">🏥</div><div class="logo-text"><strong>CityMedical</strong><span>Hospital & Research Center</span></div></a>
+  <div class="nav-links">
+    <a href="index.html"        class="nav-link">🏠 Home</a>
+    <a href="patients.html"     class="nav-link">👤 Patients</a>
+    <a href="doctors.html"      class="nav-link">👨‍⚕️ Doctors</a>
+    <a href="appointments.html" class="nav-link active">📅 Appointments</a>
+    <a href="departments.html"  class="nav-link">🏢 Departments</a>
+  </div>
+  <div class="nav-right"><a href="emergency.html" class="btn-emergency">🚨 Emergency</a></div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</div>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="nav-link">🏠 Home</a>
+  <a href="patients.html" class="nav-link">👤 Patients</a>
+  <a href="doctors.html" class="nav-link">👨‍⚕️ Doctors</a>
+  <a href="appointments.html" class="nav-link">📅 Appointments</a>
+  <a href="departments.html" class="nav-link">🏢 Departments</a>
+  <a href="emergency.html" class="nav-link" style="color:var(--danger);font-weight:700">🚨 Emergency</a>
+</div></nav>
+
+<section class="page-hero">
+  <div class="hero-inner">
+    <div class="hero-badge">📅 Scheduling</div>
+    <h1>Book an Appointment</h1>
+    <p>Choose your doctor, pick a convenient date, and select an available time slot — all in minutes.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Form Wrap -->
+    <div id="apt-form-wrap">
+      <form id="apt-form" novalidate>
+        <div style="display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start">
+
+          <!-- LEFT: Booking Steps -->
+          <div style="display:flex;flex-direction:column;gap:20px">
+
+            <!-- Step 1: Patient & Type -->
+            <div class="card">
+              <div class="card-header"><h3>📋 Step 1 — Patient & Appointment Type</h3></div>
+              <div class="card-body">
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Patient Name <span class="req">*</span></label>
+                    <input type="text" id="apt-patient-name" class="form-control" placeholder="Full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Patient ID <span style="font-weight:400;color:var(--muted)">(if existing)</span></label>
+                    <input type="text" id="apt-patient-id" class="form-control" placeholder="PID-XXXXXX" />
+                  </div>
+                  <div class="form-group" style="grid-column:1/-1">
+                    <label class="form-label">Appointment Type</label>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+                      <button type="button" class="type-btn active" data-type="in-person">🏥 In-Person Visit</button>
+                      <button type="button" class="type-btn" data-type="video">💻 Video Consultation</button>
+                      <button type="button" class="type-btn" data-type="phone">📞 Phone Consultation</button>
+                    </div>
+                  </div>
+                  <div class="form-group" style="grid-column:1/-1">
+                    <label class="form-label">Reason for Visit</label>
+                    <textarea class="form-control" rows="2" placeholder="Brief description of your symptoms or reason for visit..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Choose Doctor -->
+            <div class="card">
+              <div class="card-header"><h3>👨‍⚕️ Step 2 — Choose a Doctor</h3></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">Select Doctor <span class="req">*</span></label>
+                  <select id="apt-doctor" class="form-control">
+                    <option value="">— Select a doctor —</option>
+                  </select>
+                </div>
+                <!-- Doctor Info Card -->
+                <div id="doctor-info" class="alert alert-info" style="margin-top:14px;align-items:center;gap:14px">
+                  <span class="di-emoji" style="font-size:32px"></span>
+                  <div>
+                    <div class="di-name" style="font-weight:800;font-size:15px"></div>
+                    <div class="di-spec" style="font-size:13px;color:var(--primary)"></div>
+                    <div class="di-fee" style="font-size:12px;color:var(--muted);margin-top:2px"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Calendar -->
+            <div class="card">
+              <div class="card-header"><h3>📆 Step 3 — Select Date</h3></div>
+              <div class="card-body">
+                <div class="cal-nav">
+                  <button type="button" id="prev-month">‹</button>
+                  <span id="cal-title"></span>
+                  <button type="button" id="next-month">›</button>
+                </div>
+                <div id="apt-calendar">
+                  <div class="calendar-grid">
+                    <div class="cal-day-name">Su</div>
+                    <div class="cal-day-name">Mo</div>
+                    <div class="cal-day-name">Tu</div>
+                    <div class="cal-day-name">We</div>
+                    <div class="cal-day-name">Th</div>
+                    <div class="cal-day-name">Fr</div>
+                    <div class="cal-day-name">Sa</div>
+                  </div>
+                  <div class="calendar-grid calendar-days" style="margin-top:8px"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Time Slots -->
+            <div id="slots-wrap" class="card">
+              <div class="card-header">
+                <h3>⏰ Step 4 — Choose Time Slot</h3>
+                <span id="selected-date-label" class="badge badge-blue" style="font-size:12px"></span>
+              </div>
+              <div class="card-body">
+                <div class="slot-legend" style="margin-bottom:12px">
+                  <div class="slot-legend-item"><div class="slot-swatch" style="background:var(--surface);border:1.5px solid var(--border)"></div><span>Available</span></div>
+                  <div class="slot-legend-item"><div class="slot-swatch" style="background:var(--primary)"></div><span>Selected</span></div>
+                  <div class="slot-legend-item"><div class="slot-swatch" style="background:var(--bg)"></div><span>Booked</span></div>
+                </div>
+                <div class="slots-grid" id="slots-grid"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: Summary + Confirm -->
+          <div style="position:sticky;top:88px;display:flex;flex-direction:column;gap:16px">
+
+            <!-- Booking Tips -->
+            <div class="card">
+              <div class="card-body" style="padding:16px">
+                <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">💡 Booking Tips</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div class="alert alert-info" style="padding:8px 12px"><span style="font-size:12px">🕐 Arrive 15 minutes early</span></div>
+                  <div class="alert alert-success" style="padding:8px 12px"><span style="font-size:12px">📋 Bring your insurance card</span></div>
+                  <div class="alert alert-warning" style="padding:8px 12px"><span style="font-size:12px">💊 List current medications</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Summary Card -->
+            <div class="card" id="summary-card">
+              <div class="card-header" style="background:var(--primary-l)"><h3>📋 Appointment Summary</h3></div>
+              <div class="card-body" style="padding:16px">
+                <div class="apt-confirm-row"><span>Doctor</span><span id="sum-doctor"></span></div>
+                <div class="apt-confirm-row"><span>Specialization</span><span id="sum-spec"></span></div>
+                <div class="apt-confirm-row"><span>Date</span><span id="sum-date"></span></div>
+                <div class="apt-confirm-row"><span>Time</span><span id="sum-slot" style="color:var(--primary)"></span></div>
+                <div class="apt-confirm-row"><span>Type</span><span id="sum-type"></span></div>
+                <div class="apt-confirm-row"><span>Consultation Fee</span><span id="sum-fee" style="color:var(--success);font-size:16px"></span></div>
+              </div>
+              <div class="card-footer">
+                <button type="submit" class="btn btn-primary btn-full btn-lg">✅ Confirm Appointment</button>
+                <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px">Free cancellation up to 24 hours before</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Success State -->
+    <div id="apt-success-wrap" class="card" style="max-width:600px;margin:0 auto;text-align:center;padding:48px 32px">
+      <div style="font-size:72px;margin-bottom:16px">🎉</div>
+      <h2 style="font-size:24px;margin-bottom:8px">Appointment Confirmed!</h2>
+      <p style="color:var(--muted);margin-bottom:28px">Your appointment has been successfully scheduled. A confirmation will be sent to your registered contact.</p>
+      <div class="card" style="background:var(--primary-l);border-color:var(--primary-m);padding:20px;margin-bottom:24px;text-align:left">
+        <div class="apt-confirm-row"><span>Appointment ID</span><span id="apt-id-val" style="color:var(--primary);font-weight:800"></span></div>
+        <div class="apt-confirm-row"><span>Doctor</span><span id="apt-doc-val"></span></div>
+        <div class="apt-confirm-row"><span>Patient</span><span id="apt-patient-val"></span></div>
+        <div class="apt-confirm-row"><span>Date</span><span id="apt-date-val"></span></div>
+        <div class="apt-confirm-row"><span>Time</span><span id="apt-time-val" style="color:var(--primary)"></span></div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button id="btn-new-apt" class="btn btn-primary">+ Book Another</button>
+        <a href="index.html" class="btn btn-outline">🏠 Go Home</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer style="background:var(--primary-d);color:#fff;padding:20px 0;margin-top:40px">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;opacity:.8">
+    <span>© 2026 CityMedical Hospital</span>
+    <span>Need help? Call (800) 555-CARE</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="js/common.js"></script>
+<script src="js/appointments.js"></script>
+</body>
+</html>

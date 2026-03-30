@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Departments — CityMedical</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner">
+  <div class="topbar-left"><div class="topbar-item"><span>📍</span><span>123 Medical Drive, Healthcare City</span></div><div class="topbar-item"><span>🕐</span><span>OPD: Mon–Sat 8AM–8PM | Emergency: 24/7</span></div></div>
+  <div class="topbar-right"><div class="topbar-item"><span>📞</span><span>(800) 555-CARE</span></div></div>
+</div></div>
+
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-logo"><div class="logo-icon">🏥</div><div class="logo-text"><strong>CityMedical</strong><span>Hospital & Research Center</span></div></a>
+  <div class="nav-links">
+    <a href="index.html"        class="nav-link">🏠 Home</a>
+    <a href="patients.html"     class="nav-link">👤 Patients</a>
+    <a href="doctors.html"      class="nav-link">👨‍⚕️ Doctors</a>
+    <a href="appointments.html" class="nav-link">📅 Appointments</a>
+    <a href="departments.html"  class="nav-link active">🏢 Departments</a>
+  </div>
+  <div class="nav-right"><a href="emergency.html" class="btn-emergency">🚨 Emergency</a></div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</div>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="nav-link">🏠 Home</a>
+  <a href="patients.html" class="nav-link">👤 Patients</a>
+  <a href="doctors.html" class="nav-link">👨‍⚕️ Doctors</a>
+  <a href="appointments.html" class="nav-link">📅 Appointments</a>
+  <a href="departments.html" class="nav-link">🏢 Departments</a>
+  <a href="emergency.html" class="nav-link" style="color:var(--danger);font-weight:700">🚨 Emergency</a>
+</div></nav>
+
+<section class="page-hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🏢 Our Facilities</div>
+    <h1>Hospital Departments</h1>
+    <p>Explore our 12 specialized departments, each equipped with cutting-edge technology and led by experienced medical professionals.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><strong>12</strong><span>Departments</span></div>
+      <div class="hero-stat"><strong>500+</strong><span>Total Beds</span></div>
+      <div class="hero-stat"><strong>24/7</strong><span>Emergency</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title">All Departments</div><div class="section-sub">Click any department to view details, doctors, and book appointments</div></div>
+    </div>
+
+    <!-- Department Grid -->
+    <div class="dept-grid" id="dept-grid"></div>
+
+    <!-- Department Detail Panel -->
+    <div id="dept-detail" class="card" style="display:none;margin-top:24px"></div>
+
+  </div>
+</section>
+
+<!-- Floor Map -->
+<section class="section" style="background:var(--surface);padding:40px 0">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title">🗺️ Hospital Floor Guide</div><div class="section-sub">Find your way around CityMedical</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+      <div class="card" style="border-left:4px solid var(--danger)">
+        <div class="card-body" style="padding:14px 16px">
+          <div style="font-weight:700;font-size:13px;color:var(--danger);margin-bottom:6px">🚨 Ground Floor</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.8">Emergency & Trauma · Reception · Pharmacy · Radiology · Blood Lab</div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--success)">
+        <div class="card-body" style="padding:14px 16px">
+          <div style="font-weight:700;font-size:13px;color:var(--success);margin-bottom:6px">🏥 1st Floor</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.8">General OPD · Dermatology · ENT · Ophthalmology · Physiotherapy</div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--accent)">
+        <div class="card-body" style="padding:14px 16px">
+          <div style="font-weight:700;font-size:13px;color:var(--accent);margin-bottom:6px">👶 2nd Floor</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.8">Pediatrics · Orthopedics · Physiotherapy · Child ICU · NICU</div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--primary)">
+        <div class="card-body" style="padding:14px 16px">
+          <div style="font-weight:700;font-size:13px;color:var(--primary);margin-bottom:6px">❤️ 3rd Floor</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.8">Cardiology · Gynecology & Obstetrics · Cardiac ICU · Delivery Suite</div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--warning)">
+        <div class="card-body" style="padding:14px 16px">
+          <div style="font-weight:700;font-size:13px;color:var(--warning);margin-bottom:6px">🧠 4th Floor</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.8">Neurology · Endocrinology · Neurosurgery Suite · Neuro ICU</div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid #7c3aed">
+        <div class="card-body" style="padding:14px 16px">
+          <div style="font-weight:700;font-size:13px;color:#7c3aed;margin-bottom:6px">🎗️ 5th Floor</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.8">Oncology · Psychiatry · Palliative Care · Chemo Suite · Research Lab</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--primary-d);color:#fff;padding:20px 0;margin-top:40px">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;opacity:.8">
+    <span>© 2026 CityMedical Hospital</span>
+    <a href="appointments.html" style="color:var(--primary-m)">Book an Appointment →</a>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="js/common.js"></script>
+<script src="js/departments.js"></script>
+</body>
+</html>

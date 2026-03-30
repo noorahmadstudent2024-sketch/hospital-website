@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>CityMedical — Hospital Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-item"><span>📍</span><span>123 Medical Drive, Healthcare City</span></div>
+      <div class="topbar-item"><span>🕐</span><span>OPD: Mon–Sat 8AM–8PM | Emergency: 24/7</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-item"><span>📞</span><span>(800) 555-CARE</span></div>
+      <div class="topbar-item"><span>✉️</span><span>info@citymedical.com</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🏥</div>
+      <div class="logo-text"><strong>CityMedical</strong><span>Hospital & Research Center</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html"        class="nav-link active"><span class="nav-icon">🏠</span> Home</a>
+      <a href="patients.html"     class="nav-link"><span class="nav-icon">👤</span> Patients</a>
+      <a href="doctors.html"      class="nav-link"><span class="nav-icon">👨‍⚕️</span> Doctors</a>
+      <a href="appointments.html" class="nav-link"><span class="nav-icon">📅</span> Appointments</a>
+      <a href="departments.html"  class="nav-link"><span class="nav-icon">🏢</span> Departments</a>
+    </div>
+    <div class="nav-right">
+      <a href="emergency.html" class="btn-emergency">🚨 Emergency</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"        class="nav-link">🏠 Home</a>
+    <a href="patients.html"     class="nav-link">👤 Patients</a>
+    <a href="doctors.html"      class="nav-link">👨‍⚕️ Doctors</a>
+    <a href="appointments.html" class="nav-link">📅 Appointments</a>
+    <a href="departments.html"  class="nav-link">🏢 Departments</a>
+    <a href="emergency.html"    class="nav-link" style="color:var(--danger);font-weight:700">🚨 Emergency</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🏆 Accredited Excellence in Healthcare</div>
+    <h1>Advanced Healthcare,<br>Compassionate Care</h1>
+    <p>State-of-the-art facilities with over 200 specialists across 12 departments. Your health is our highest priority.</p>
+    <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+      <a href="appointments.html" class="btn btn-lg" style="background:#fff;color:var(--primary);font-weight:800">📅 Book Appointment</a>
+      <a href="emergency.html"    class="btn btn-lg" style="background:var(--danger);color:#fff">🚨 Emergency Contact</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-stat"><strong>200+</strong><span>Specialists</span></div>
+      <div class="hero-stat"><strong>12</strong><span>Departments</span></div>
+      <div class="hero-stat"><strong>500+</strong><span>Beds</span></div>
+      <div class="hero-stat"><strong>24/7</strong><span>Emergency</span></div>
+      <div class="hero-stat"><strong>50k+</strong><span>Patients Yearly</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Access -->
+<section class="section" style="padding-top:36px;padding-bottom:36px">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+      <a href="patients.html"     class="card" style="padding:20px;text-align:center;text-decoration:none;transition:all .2s;cursor:pointer" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:36px;margin-bottom:10px">📋</div>
+        <div style="font-weight:700;margin-bottom:4px">Register Patient</div>
+        <div style="font-size:12px;color:var(--muted)">New patient enrollment</div>
+      </a>
+      <a href="appointments.html" class="card" style="padding:20px;text-align:center;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:36px;margin-bottom:10px">📅</div>
+        <div style="font-weight:700;margin-bottom:4px">Book Appointment</div>
+        <div style="font-size:12px;color:var(--muted)">Schedule your visit</div>
+      </a>
+      <a href="doctors.html"      class="card" style="padding:20px;text-align:center;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:36px;margin-bottom:10px">👨‍⚕️</div>
+        <div style="font-weight:700;margin-bottom:4px">Find a Doctor</div>
+        <div style="font-size:12px;color:var(--muted)">Browse specialists</div>
+      </a>
+      <a href="departments.html"  class="card" style="padding:20px;text-align:center;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:36px;margin-bottom:10px">🏢</div>
+        <div style="font-weight:700;margin-bottom:4px">Departments</div>
+        <div style="font-size:12px;color:var(--muted)">Explore specialties</div>
+      </a>
+      <a href="emergency.html"    class="card" style="padding:20px;text-align:center;text-decoration:none;border-color:#fecaca;background:#fef2f2;transition:all .2s" onmouseover="this.style.borderColor='var(--danger)'" onmouseout="this.style.borderColor='#fecaca'">
+        <div style="font-size:36px;margin-bottom:10px">🚨</div>
+        <div style="font-weight:700;margin-bottom:4px;color:var(--danger)">Emergency</div>
+        <div style="font-size:12px;color:var(--muted)">24/7 critical care</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="section" style="background:var(--surface);padding:36px 0">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title">Hospital at a Glance</div><div class="section-sub">Real-time overview of our facilities</div></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon blue">👤</div><div><div class="stat-val" id="counter-patients">0</div><div class="stat-lbl">Patients Today</div><div class="stat-change stat-up">↑ 12% vs yesterday</div></div></div>
+      <div class="stat-card"><div class="stat-icon green">✅</div><div><div class="stat-val" id="counter-apts">0</div><div class="stat-lbl">Appointments Today</div><div class="stat-change stat-up">↑ 8% this week</div></div></div>
+      <div class="stat-card"><div class="stat-icon sky">👨‍⚕️</div><div><div class="stat-val" id="counter-docs">0</div><div class="stat-lbl">Doctors On Duty</div><div class="stat-change stat-up">Full staff today</div></div></div>
+      <div class="stat-card"><div class="stat-icon yellow">🛏️</div><div><div class="stat-val" id="counter-beds">0</div><div class="stat-lbl">Beds Available</div><div class="stat-change stat-down">↓ 5 from yesterday</div></div></div>
+      <div class="stat-card"><div class="stat-icon red">🚨</div><div><div class="stat-val" id="counter-emerg">0</div><div class="stat-lbl">ER Cases Today</div><div class="stat-change stat-up">All critical stable</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Notices -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title">Latest Notices</div><div class="section-sub">Important hospital announcements</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="alert alert-info"><span class="alert-icon">📢</span><div><strong>New MRI Unit Installed</strong> — Our 3T MRI scanner is now operational. Appointments available via the radiology department.</div></div>
+      <div class="alert alert-success"><span class="alert-icon">🎉</span><div><strong>New Pediatric Wing Open</strong> — Our expanded Children's Health wing on Floor 2C is now accepting new patients.</div></div>
+      <div class="alert alert-warning"><span class="alert-icon">⚠️</span><div><strong>Scheduled Maintenance</strong> — Outpatient lab will be closed Saturday 2–6 PM for equipment servicing.</div></div>
+      <div class="alert alert-danger"><span class="alert-icon">🚨</span><div><strong>Emergency Protocol Update</strong> — New triage procedures in effect from April 1. Please check with the ER desk.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Appointments Table -->
+<section class="section" style="background:var(--surface);padding:36px 0">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title">Today's Appointments</div><div class="section-sub">Live appointment board</div></div>
+      <a href="appointments.html" class="section-action">View All →</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Patient ID</th><th>Patient Name</th><th>Doctor</th><th>Department</th><th>Time</th><th>Type</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>PID-0012</td><td>Michael Johnson</td><td>Dr. Sarah Mitchell</td><td>Cardiology</td><td>9:00 AM</td><td>In-Person</td><td><span class="badge badge-green">✓ Completed</span></td></tr>
+          <tr><td>PID-0013</td><td>Aisha Rahman</td><td>Dr. Priya Sharma</td><td>Pediatrics</td><td>10:30 AM</td><td>In-Person</td><td><span class="badge badge-blue">◉ In Progress</span></td></tr>
+          <tr><td>PID-0014</td><td>David Park</td><td>Dr. James Ortega</td><td>Neurology</td><td>11:00 AM</td><td>Video</td><td><span class="badge badge-yellow">⏳ Waiting</span></td></tr>
+          <tr><td>PID-0015</td><td>Sophie Turner</td><td>Dr. Amara Okafor</td><td>Dermatology</td><td>2:00 PM</td><td>In-Person</td><td><span class="badge badge-gray">📅 Scheduled</span></td></tr>
+          <tr><td>PID-0016</td><td>Omar Khalid</td><td>Dr. Ahmed Hassan</td><td>General OPD</td><td>3:30 PM</td><td>In-Person</td><td><span class="badge badge-gray">📅 Scheduled</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>🏥 CityMedical</strong>
+        <p>Providing compassionate, world-class healthcare to our community since 1985. Accredited by the Joint Commission.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="patients.html">Patient Registration</a>
+        <a href="doctors.html">Find a Doctor</a>
+        <a href="appointments.html">Book Appointment</a>
+        <a href="departments.html">Departments</a>
+        <a href="emergency.html">Emergency</a>
+      </div>
+      <div class="footer-col">
+        <h4>Departments</h4>
+        <a href="departments.html">Cardiology</a>
+        <a href="departments.html">Neurology</a>
+        <a href="departments.html">Pediatrics</a>
+        <a href="departments.html">Oncology</a>
+        <a href="departments.html">Orthopedics</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">📞 (800) 555-CARE</a>
+        <a href="#">✉️ info@citymedical.com</a>
+        <a href="#">📍 123 Medical Drive</a>
+        <a href="#">🚨 Emergency: 911</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CityMedical Hospital & Research Center. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use · Accessibility</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="js/common.js"></script>
+<script>
+  // Animated counters
+  function animateCounter(id, target, duration=1500) {
+    const el = document.getElementById(id);
+    if(!el) return;
+    let start = 0, step = target / (duration / 16);
+    const run = () => { start = Math.min(start + step, target); el.textContent = Math.round(start); if(start < target) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }
+  window.addEventListener('load', () => {
+    animateCounter('counter-patients', 142);
+    animateCounter('counter-apts', 87);
+    animateCounter('counter-docs', 38);
+    animateCounter('counter-beds', 124);
+    animateCounter('counter-emerg', 23);
+  });
+</script>
+</body>
+</html>

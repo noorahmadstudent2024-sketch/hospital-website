@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Emergency Contacts — CityMedical</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .er-hero{background:linear-gradient(135deg,#7f1d1d,#b91c1c,#dc2626);color:#fff;padding:52px 0;position:relative;overflow:hidden}
+    .er-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M20 0v40M0 20h40' stroke='%23fff' stroke-opacity='.05' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E")}
+    .blink{animation:blink 1s ease-in-out infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+    .tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+    .emer-num-btn{font-size:28px;font-weight:900;letter-spacing:-1px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);color:#fff;padding:12px 28px;border-radius:12px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+    .emer-num-btn:hover{background:rgba(255,255,255,.25);transform:scale(1.03)}
+  </style>
+</head>
+<body>
+
+<div class="topbar" style="background:#7f1d1d"><div class="topbar-inner">
+  <div class="topbar-left"><div class="topbar-item"><span class="blink">🚨</span><span style="font-weight:700">EMERGENCY LINE: 911 — Available 24/7</span></div></div>
+  <div class="topbar-right"><div class="topbar-item"><span>📞</span><span>(800) 555-CARE</span></div></div>
+</div></div>
+
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-logo"><div class="logo-icon">🏥</div><div class="logo-text"><strong>CityMedical</strong><span>Hospital & Research Center</span></div></a>
+  <div class="nav-links">
+    <a href="index.html"        class="nav-link">🏠 Home</a>
+    <a href="patients.html"     class="nav-link">👤 Patients</a>
+    <a href="doctors.html"      class="nav-link">👨‍⚕️ Doctors</a>
+    <a href="appointments.html" class="nav-link">📅 Appointments</a>
+    <a href="departments.html"  class="nav-link">🏢 Departments</a>
+  </div>
+  <div class="nav-right"><a href="emergency.html" class="btn-emergency">🚨 Emergency</a></div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</div>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="nav-link">🏠 Home</a>
+  <a href="patients.html" class="nav-link">👤 Patients</a>
+  <a href="doctors.html" class="nav-link">👨‍⚕️ Doctors</a>
+  <a href="appointments.html" class="nav-link">📅 Appointments</a>
+  <a href="departments.html" class="nav-link">🏢 Departments</a>
+  <a href="emergency.html" class="nav-link" style="color:var(--danger);font-weight:700">🚨 Emergency</a>
+</div></nav>
+
+<!-- Emergency Hero -->
+<section class="er-hero">
+  <div class="hero-inner" style="position:relative;z-index:1">
+    <div class="hero-badge" style="background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)"><span class="blink">🚨</span> Emergency Services</div>
+    <h1 style="font-size:clamp(28px,5vw,44px)">Emergency &amp; Crisis Contacts</h1>
+    <p style="max-width:560px">In a life-threatening emergency, call 911 immediately. Our ER is open 24/7 with rapid response trauma teams on standby.</p>
+    <div style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+      <a href="tel:911" class="emer-num-btn">📞 Call 911</a>
+      <a href="tel:18005550100" class="emer-num-btn" style="font-size:18px;padding:12px 22px">🏥 Hospital: (800) 555-0100</a>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:24px;flex-wrap:wrap">
+      <div class="hero-stat"><strong>24/7</strong><span>ER Open</span></div>
+      <div class="hero-stat"><strong>&lt;5 min</strong><span>Avg Response</span></div>
+      <div class="hero-stat"><strong>12</strong><span>ER Doctors</span></div>
+      <div class="hero-stat"><strong>20</strong><span>ER Beds</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Critical Banner -->
+<div style="background:#fef2f2;border-bottom:2px solid #fecaca;padding:14px 0">
+  <div class="container">
+    <div class="alert alert-danger" style="max-width:800px;margin:0 auto;font-size:15px">
+      <span class="alert-icon blink">🚨</span>
+      <div><strong>If someone is unconscious, not breathing, or in immediate danger — CALL 911 NOW.</strong> Do not wait. Every second counts in a medical emergency.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Search -->
+<section class="section" style="padding-top:36px">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title">Emergency Contact Directory</div><div class="section-sub">Find the right number for your emergency</div></div>
+    </div>
+    <div style="max-width:440px;margin-bottom:20px">
+      <div class="search-bar">
+        <span class="search-ico">🔍</span>
+        <input type="text" id="contact-search" placeholder="Search contacts (e.g. Poison Control, ICU...)" />
+      </div>
+    </div>
+    <div class="contact-cards" id="contacts-grid"></div>
+  </div>
+</section>
+
+<!-- First Aid Tips -->
+<section class="section" style="background:var(--surface);padding:40px 0">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title">🩺 First Aid Quick Reference</div><div class="section-sub">Follow these steps while waiting for emergency services</div></div>
+    </div>
+    <div class="tips-grid" id="tips-grid"></div>
+    <div class="alert alert-warning" style="margin-top:20px;max-width:700px">
+      <span class="alert-icon">⚠️</span>
+      <div>These are general guidelines only. Always seek professional medical help for emergencies. Call 911 for life-threatening situations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ER Location -->
+<section class="section" style="padding:40px 0">
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title">🗺️ Emergency Department Location</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+      <div class="card">
+        <div class="card-header" style="background:#fef2f2;border-color:#fecaca"><h3 style="color:var(--danger)">🚨 Emergency Entrance</h3></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="alert alert-danger"><span class="alert-icon">📍</span><div><strong>Address:</strong> 123 Medical Drive, Ground Floor — Emergency Wing<br><span style="font-size:12px;color:var(--muted)">Dedicated ambulance bay on the north side of the building</span></div></div>
+            <div class="alert alert-info"><span class="alert-icon">🚗</span><div><strong>By Car:</strong> Emergency drop-off is directly in front of the ER. Parking available in Lot A (free for emergencies).</div></div>
+            <div class="alert alert-success"><span class="alert-icon">🚑</span><div><strong>By Ambulance:</strong> Direct access via Medical Drive entrance. Paramedics pre-notified at gate.</div></div>
+            <div class="alert alert-warning"><span class="alert-icon">🕐</span><div><strong>Hours:</strong> Open 24 hours, 7 days a week including all holidays.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>📋 What to Bring</h3></div>
+        <div class="card-body">
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+            <li style="display:flex;gap:10px;font-size:14px"><span>🪪</span><span>Government-issued photo ID</span></li>
+            <li style="display:flex;gap:10px;font-size:14px"><span>💳</span><span>Insurance card / Medicare card</span></li>
+            <li style="display:flex;gap:10px;font-size:14px"><span>💊</span><span>List of current medications & dosages</span></li>
+            <li style="display:flex;gap:10px;font-size:14px"><span>⚕️</span><span>Previous medical records if available</span></li>
+            <li style="display:flex;gap:10px;font-size:14px"><span>🩸</span><span>Blood type information if known</span></li>
+            <li style="display:flex;gap:10px;font-size:14px"><span>👤</span><span>Emergency contact's phone number</span></li>
+            <li style="display:flex;gap:10px;font-size:14px"><span>📋</span><span>Advance directives / living will if applicable</span></li>
+          </ul>
+          <div class="alert alert-info" style="margin-top:16px">
+            <span class="alert-icon">ℹ️</span>
+            <span style="font-size:13px">Do not delay emergency care if you don't have these items. Come immediately!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--primary-d);color:#fff;padding:20px 0">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;opacity:.8">
+    <span>© 2026 CityMedical Hospital — Emergency: 911 always available</span>
+    <a href="index.html" style="color:var(--primary-m)">← Back to Home</a>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="js/common.js"></script>
+<script src="js/emergency.js"></script>
+</body>
+</html>

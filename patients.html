@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Patient Registration — CityMedical</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .hidden{display:none!important}
+    .step::before{z-index:0}
+    #reg-success{display:none}
+    .success-icon{font-size:72px;margin-bottom:16px}
+    .confirm-table td:first-child{font-weight:600;color:var(--muted);width:180px}
+    .confirm-table td{padding:10px 0;border-top:1px solid var(--border);font-size:14px}
+  </style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner">
+  <div class="topbar-left"><div class="topbar-item"><span>📍</span><span>123 Medical Drive, Healthcare City</span></div><div class="topbar-item"><span>🕐</span><span>OPD: Mon–Sat 8AM–8PM | Emergency: 24/7</span></div></div>
+  <div class="topbar-right"><div class="topbar-item"><span>📞</span><span>(800) 555-CARE</span></div></div>
+</div></div>
+
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-logo"><div class="logo-icon">🏥</div><div class="logo-text"><strong>CityMedical</strong><span>Hospital & Research Center</span></div></a>
+  <div class="nav-links">
+    <a href="index.html"        class="nav-link">🏠 Home</a>
+    <a href="patients.html"     class="nav-link active">👤 Patients</a>
+    <a href="doctors.html"      class="nav-link">👨‍⚕️ Doctors</a>
+    <a href="appointments.html" class="nav-link">📅 Appointments</a>
+    <a href="departments.html"  class="nav-link">🏢 Departments</a>
+  </div>
+  <div class="nav-right"><a href="emergency.html" class="btn-emergency">🚨 Emergency</a></div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</div>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="nav-link">🏠 Home</a>
+  <a href="patients.html" class="nav-link">👤 Patients</a>
+  <a href="doctors.html" class="nav-link">👨‍⚕️ Doctors</a>
+  <a href="appointments.html" class="nav-link">📅 Appointments</a>
+  <a href="departments.html" class="nav-link">🏢 Departments</a>
+  <a href="emergency.html" class="nav-link" style="color:var(--danger);font-weight:700">🚨 Emergency</a>
+</div></nav>
+
+<section class="page-hero">
+  <div class="hero-inner">
+    <div class="hero-badge">👤 Patient Services</div>
+    <h1>Patient Registration</h1>
+    <p>Register new patients quickly and securely. Our streamlined process ensures accurate health records from day one.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:780px">
+
+    <!-- Step Indicator -->
+    <div class="steps" style="margin-bottom:36px">
+      <div class="step" id="step-1"><div class="step-circle">1</div><div class="step-label">Personal Info</div></div>
+      <div class="step" id="step-2"><div class="step-circle">2</div><div class="step-label">Medical Details</div></div>
+      <div class="step" id="step-3"><div class="step-circle">3</div><div class="step-label">Emergency Contact</div></div>
+    </div>
+
+    <!-- Registration Form -->
+    <div id="reg-form">
+      <form id="patient-form" novalidate>
+
+        <!-- Step 1: Personal Info -->
+        <div class="form-step card">
+          <div class="card-header"><h3>👤 Personal Information</h3><span class="badge badge-blue">Step 1 of 3</span></div>
+          <div class="card-body">
+            <div class="form-grid form-grid-2">
+              <div class="form-section-title">Basic Details</div>
+
+              <div class="form-group">
+                <label class="form-label" for="firstName">First Name <span class="req">*</span></label>
+                <input type="text" id="firstName" class="form-control" placeholder="John" autocomplete="given-name" />
+                <span class="form-error" id="firstName-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last Name <span class="req">*</span></label>
+                <input type="text" id="lastName" class="form-control" placeholder="Doe" autocomplete="family-name" />
+                <span class="form-error" id="lastName-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dob">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="dob" class="form-control" />
+                <span class="form-error" id="dob-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="gender">Gender <span class="req">*</span></label>
+                <select id="gender" class="form-control">
+                  <option value="">— Select Gender —</option>
+                  <option>Male</option><option>Female</option><option>Non-Binary</option><option>Prefer not to say</option>
+                </select>
+                <span class="form-error" id="gender-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+                <span class="form-error" id="phone-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" id="email" class="form-control" placeholder="john@example.com" autocomplete="email" />
+                <span class="form-error" id="email-err" style="display:none"></span>
+                <span class="form-hint">Optional but recommended</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="nationality">Nationality</label>
+                <input type="text" id="nationality" class="form-control" placeholder="e.g. American" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="marital">Marital Status</label>
+                <select id="marital" class="form-control">
+                  <option value="">— Select —</option>
+                  <option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Medical Details -->
+        <div class="form-step card">
+          <div class="card-header"><h3>🏥 Medical & Address Details</h3><span class="badge badge-blue">Step 2 of 3</span></div>
+          <div class="card-body">
+            <div class="form-grid form-grid-2">
+              <div class="form-section-title">Address</div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label" for="address">Street Address <span class="req">*</span></label>
+                <input type="text" id="address" class="form-control" placeholder="123 Main Street, Apt 4B" autocomplete="street-address" />
+                <span class="form-error" id="address-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="city">City <span class="req">*</span></label>
+                <input type="text" id="city" class="form-control" placeholder="New York" />
+                <span class="form-error" id="city-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="state">State / Province</label>
+                <input type="text" id="state" class="form-control" placeholder="NY" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="zip">ZIP / Postal Code</label>
+                <input type="text" id="zip" class="form-control" placeholder="10001" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="country">Country</label>
+                <select id="country" class="form-control">
+                  <option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-section-title">Medical Information</div>
+              <div class="form-group">
+                <label class="form-label" for="bloodGroup">Blood Group <span class="req">*</span></label>
+                <select id="bloodGroup" class="form-control">
+                  <option value="">— Select —</option>
+                  <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                  <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option>
+                </select>
+                <span class="form-error" id="bloodGroup-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="department">Referring Department</label>
+                <select id="department" class="form-control">
+                  <option value="">— Select Department —</option>
+                  <option>General Medicine</option><option>Cardiology</option><option>Neurology</option>
+                  <option>Pediatrics</option><option>Orthopedics</option><option>Gynecology</option>
+                  <option>Dermatology</option><option>ENT</option><option>Ophthalmology</option>
+                  <option>Oncology</option><option>Psychiatry</option><option>Endocrinology</option>
+                </select>
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label" for="allergies">Known Allergies</label>
+                <input type="text" id="allergies" class="form-control" placeholder="e.g. Penicillin, Peanuts, Latex" />
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label" for="conditions">Existing Medical Conditions</label>
+                <textarea id="conditions" class="form-control" rows="3" placeholder="e.g. Diabetes Type 2, Hypertension..."></textarea>
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label" for="medications">Current Medications</label>
+                <textarea id="medications" class="form-control" rows="2" placeholder="List current medications with dosage..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Emergency Contact -->
+        <div class="form-step card">
+          <div class="card-header"><h3>🚨 Emergency Contact & Insurance</h3><span class="badge badge-blue">Step 3 of 3</span></div>
+          <div class="card-body">
+            <div class="form-grid form-grid-2">
+              <div class="form-section-title">Emergency Contact</div>
+              <div class="form-group">
+                <label class="form-label" for="emergName">Full Name <span class="req">*</span></label>
+                <input type="text" id="emergName" class="form-control" placeholder="Jane Doe" />
+                <span class="form-error" id="emergName-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="emergRel">Relationship <span class="req">*</span></label>
+                <select id="emergRel" class="form-control">
+                  <option value="">— Select —</option>
+                  <option>Spouse</option><option>Parent</option><option>Child</option>
+                  <option>Sibling</option><option>Friend</option><option>Other</option>
+                </select>
+                <span class="form-error" id="emergRel-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="emergPhone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="emergPhone" class="form-control" placeholder="+1 (555) 000-0000" />
+                <span class="form-error" id="emergPhone-err" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="emergEmail">Email</label>
+                <input type="email" id="emergEmail" class="form-control" placeholder="jane@example.com" />
+              </div>
+
+              <div class="form-section-title">Insurance Information</div>
+              <div class="form-group">
+                <label class="form-label" for="insProvider">Insurance Provider</label>
+                <input type="text" id="insProvider" class="form-control" placeholder="e.g. Blue Cross, Aetna" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="insPolicyNo">Policy Number</label>
+                <input type="text" id="insPolicyNo" class="form-control" placeholder="e.g. BCB-123456789" />
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label" for="notes">Additional Notes</label>
+                <textarea id="notes" class="form-control" rows="3" placeholder="Any additional information for our medical team..."></textarea>
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer">
+                  <input type="checkbox" id="consent" style="width:16px;height:16px;margin-top:3px;flex-shrink:0" required />
+                  <span style="font-size:13px;color:var(--txt-2)">I consent to the collection and processing of my medical information in accordance with the hospital's <a href="#" style="color:var(--primary)">Privacy Policy</a>. I confirm all information provided is accurate. <span class="req">*</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="alert alert-info" style="margin-bottom:0">
+              <span class="alert-icon">ℹ️</span>
+              <span>Your data is encrypted and handled in compliance with HIPAA regulations.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px">
+          <button type="button" id="step-back" class="btn btn-ghost hidden">← Back</button>
+          <div style="flex:1"></div>
+          <button type="button" id="step-next" class="btn btn-primary">Continue →</button>
+          <button type="submit"  id="step-submit" class="btn btn-success" style="display:none">✅ Register Patient</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Success State -->
+    <div id="reg-success" class="card" style="text-align:center;padding:48px 32px">
+      <div class="success-icon">✅</div>
+      <h2 style="font-size:24px;margin-bottom:8px">Patient Registered Successfully!</h2>
+      <p style="color:var(--muted);margin-bottom:28px">The patient has been enrolled in our system. Please keep the Patient ID for future reference.</p>
+      <div class="card" style="background:var(--primary-l);border-color:var(--primary-m);padding:20px;margin-bottom:24px;text-align:left;max-width:420px;margin-left:auto;margin-right:auto">
+        <table class="confirm-table" style="width:100%">
+          <tr><td>Patient ID</td><td><strong id="confirm-pid" style="color:var(--primary);font-size:16px"></strong></td></tr>
+          <tr><td>Patient Name</td><td><strong id="confirm-name"></strong></td></tr>
+          <tr><td>Department</td><td><span id="confirm-dept"></span></td></tr>
+          <tr><td>Registered On</td><td><span id="confirm-date"></span></td></tr>
+        </table>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button id="btn-new-reg" class="btn btn-primary">+ Register Another Patient</button>
+        <a href="appointments.html" class="btn btn-outline">📅 Book Appointment</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer style="background:var(--primary-d);color:#fff;padding:20px 0;margin-top:40px">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;opacity:.8">
+    <span>© 2026 CityMedical Hospital</span>
+    <span>All patient data is HIPAA compliant</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="js/common.js"></script>
+<script src="js/patients.js"></script>
+</body>
+</html>
